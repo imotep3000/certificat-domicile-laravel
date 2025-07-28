@@ -7,4 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Quartier extends Model
 {
     //
+    protected $fillable = ['nomQuertier', 'description'];
 }
