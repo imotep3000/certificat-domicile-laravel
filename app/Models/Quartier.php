@@ -8,4 +8,9 @@ class Quartier extends Model
 {
     //
     protected $fillable = ['nomQuertier', 'description'];
+
+    public function maisons()
+    {
+        return $this->hasMany(Maison::class);
+    }
 }

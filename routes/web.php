@@ -1,16 +1,20 @@
 <?php
 
-use App\Http\Controllers\QuartierController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MaisonController;
+use App\Http\Controllers\HabitantController;
+use App\Http\Controllers\QuartierController;
+use App\Http\Controllers\ProprietaireController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 Route::resource('quartier', QuartierController::class);
-// Route::get('/quartier', [QuartierController::class, 'index'])->name('quartier');
-// Route::get('/quartier/create', [QuartierController::class, 'create'])->name('createQ');
-// Route::get('/quartier/create', [QuartierController::class, 'store'])->name('store');
-// //Route::get('/quartier', [QuartierController::class, 'update'])->name('maj');
+Route::resource('proprietaire', ProprietaireController::class);
+Route::resource('maisons', MaisonController::class);
+Route::resource('habitants', HabitantController::class)->except(['edit', 'update']);
+//Route::get('/habitants/search', [HabitantController::class, 'search'])->name('habitants.search');
+
 
 Route::middleware([
     'auth:sanctum',

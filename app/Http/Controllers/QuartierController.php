@@ -11,18 +11,18 @@ class QuartierController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Quartier $quartier)
     {
-        return view('quartier.index', ['quartiers' => Quartier::all()]);
+        return view('quartier.index', ['quartiers' => $quartier->all()]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Quartier $quartier)
     {
 
-        return view('quartier.create');
+        return view('quartier.form', compact('quartier'));
     }
 
     /**
@@ -38,32 +38,34 @@ class QuartierController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Quartier $quartier)
     {
-        //
+        return view('quartier.show', compact('quartier'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Quartier $quartier)
     {
-        //
+        return view('quartier.form', compact('quartier'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(QuartierRequest $request, Quartier $quartier)
     {
-        //
+        $quartier->update($request->validated());
+        return redirect()->route('quartier.index')->with('success', 'Votre quartier a été mis à jour avec succès');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Quartier $quartier)
     {
-        //
+        $quartier->delete();
+        return redirect()->route('quartier.index')->with('success', 'Votre quartier a été supprimé avec succès');
     }
 }
