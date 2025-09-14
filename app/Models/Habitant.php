@@ -12,7 +12,16 @@ class Habitant extends Model
         'telephone',
         'date_naissance',
         'lieu_naissance',
-        'numero_maison',
         'maison_id',
+        'email',
+        'duration',
     ];
+    public function maison()
+    {
+        return $this->belongsTo(Maison::class);
+    }
+    public function justificatifs()
+    {
+        return $this->hasMany(Justificatif::class);
+    }
 }

@@ -1,8 +1,11 @@
-@extends('template')
-
-@section('content')
-<h2><a href="{{ route('proprietaire.create') }}" class="btn btn-primary">Ajouter un propriétaire</a></h2>
-<div class="container mt-auto w-50"></div>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Propriétaire') }}
+        </h2>
+    </x-slot>
+<h2 class="text-center"><a href="{{ route('proprietaire.create') }}" class="btn btn-primary">Ajouter un propriétaire</a></h2>
+<div class="container mt-auto w-75">
     <table class="table">
         <thead>
             <tr>
@@ -36,4 +39,4 @@
             @endforeach
         </tbody>
     </table>
-@endsection
+</x-app-layout>

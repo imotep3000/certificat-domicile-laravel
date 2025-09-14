@@ -1,7 +1,10 @@
-@extends('template')
-
-@section('content')
-<h2>@if(isset($proprietaire)) Modification du propriétaire @else Création du propriétaire @endif</h2>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Propriétaire') }}
+        </h2>
+    </x-slot>
+<h2 class="text-center fs-4">@if($proprietaire->exists) Modification du propriétaire @else Création du propriétaire @endif</h2>
 <div class="container mt-auto w-50 bg-light rounded shadow">
     <form action="{{ isset($proprietaire) && $proprietaire->exists ? route('proprietaire.update', $proprietaire) : route('proprietaire.store') }}" method="post">
         @csrf
@@ -60,4 +63,4 @@
     </form>
 </div>
 
-@endsection
+</x-app-layout>

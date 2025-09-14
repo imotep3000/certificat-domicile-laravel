@@ -28,4 +28,18 @@ class MaisonRequest extends FormRequest
             'proprietaire_id' => 'required|exists:proprietaires,id',
         ];
     }
+    public function messages(): array
+    {
+        return [
+            'numMaison.required' => 'Le numéro de la maison est obligatoire.',
+            'numMaison.string' => 'Le numéro de la maison doit être une chaîne de caractères.',
+            'numMaison.max' => 'Le numéro de la maison ne doit pas dépasser 20 caractères.',
+            'numMaison.unique' => 'Le numéro de la maison doit être unique.',
+            'description.string' => 'La description doit être une chaîne de caractères.',
+            'quartier_id.required' => 'Le quartier est obligatoire.',
+            'quartier_id.exists' => 'Le quartier sélectionné est invalide.',
+            'proprietaire_id.required' => 'Le propriétaire est obligatoire.',
+            'proprietaire_id.exists' => 'Le propriétaire sélectionné est invalide.',
+        ];
+    }
 }

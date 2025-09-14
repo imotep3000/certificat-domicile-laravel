@@ -21,9 +21,19 @@ class QuartierRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        return [   
             'nomQuertier' => ['required', 'min:4', 'max:20'],
-            'description' => 'required'
+            'description' => 'required'  
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'nomQuertier.required' => 'Le nom du quartier est obligatoire.',
+            'nomQuertier.min' => 'Le nom du quartier doit comporter au moins 4 caractères.',
+            'nomQuertier.max' => 'Le nom du quartier ne doit pas dépasser 20 caractères.',
+            'description.required' => 'La description du quartier est obligatoire.',
         ];
     }
 }

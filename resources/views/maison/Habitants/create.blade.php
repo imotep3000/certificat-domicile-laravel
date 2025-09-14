@@ -2,6 +2,15 @@
 @section('title', 'Demande de certificat de domicile')
 @section('content')
 <div class="container w-75 bg-light">
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <h2>Soumettre une demande de certificat de domicile</h2>
     <form action="{{ route('habitants.create') }}" method="get">
         @csrf
@@ -17,7 +26,7 @@
     <form action="{{ route('habitants.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @if($maisons->isNotEmpty())
-            <select name="maison_id" id="" class="form-select">
+            <select name="maison_id" id="maison_id" class="form-select">
                 @foreach($maisons as $maison)
                     <option value="{{ $maison->id }}">{{ $maison->numMaison }}</option>
                 @endforeach
@@ -64,7 +73,7 @@
             </div>
         </div>
         <div class="row w-100 my-2">
-            <div class="col-6">
+            <div class="col-4">
                 <label for="telephone" class="form-label">Téléphone</label>
                 <input type="text" class="form-control @error('telephone') is-invalid @enderror" id="telephone" name="telephone">
                 @error('telephone')
@@ -73,7 +82,7 @@
                     </div>
                 @enderror
             </div>
-            <div class="col-6">
+            <div class="col-4">
                 <label for="email" class="form-label">Email</label>
                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email">
                 @error('email')
@@ -82,8 +91,16 @@
                     </div>
                 @enderror
             </div>
-        </div>
-        
+            <div class="col-4">
+                <label for="duration" class="form-label">Depuis combien de temps ?</label>
+                <input type="number" class="form-control @error('duration') is-invalid @enderror" id="duration" name="duration" placeholder="Le nombre d'années" min="1" max="12">
+                @error('duration')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
+        </div>    
         <div class="mb-3">
             <label for="piece_proprietaire" class="form-label">Justificatif de domicile </label>
             <input type="file" name="piece_proprietaire" id="piece_proprietaire" class="form-control @error('piece_proprietaire') is-invalid @enderror">
@@ -92,10 +109,10 @@
                     {{ $message }}
                 </div>
             @enderror
-        </div>
-    
-        <button type="submit" class="btn btn-primary">Soumettre</button>
+        </div>    
+        <button type="submit" class="btn btn-primary text-light">
+           Passer au paiement <i class="fa-solid fa-credit-card"></i>
+        </button>
     </form>
 </div>
-
 @endsection

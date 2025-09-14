@@ -27,8 +27,9 @@ class HabitantRequest extends FormRequest
             'telephone' => 'required|string|max:15',
             'date_naissance' => 'required|date',
             'lieu_naissance' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
             'maison_id' => 'required|exists:maisons,id',
+            'email' => 'required|email|max:50',
+            'duration' => 'required|integer|min:1|max:3',
             'piece_proprietaire' => 'required|file|mimes:jpg,jpeg,png|max:2048',
         ];
     }

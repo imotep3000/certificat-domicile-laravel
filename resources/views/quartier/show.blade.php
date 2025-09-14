@@ -1,8 +1,12 @@
-@extends('template')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Quartier') }}
+        </h2>
+    </x-slot>
 
-@section('content')
     <div class="w-75 container mt-auto">
-        <h3>{{ $quartier->nomQuertier }}</h3>
+        <h3 class="fs-4" style="text-align: center;"><b>{{ $quartier->nomQuertier }}</b></h3>
         <table class="table table-striped">
             <thead>
                 <tr>
@@ -20,5 +24,4 @@
             </tbody>
         </table>
     </div>
-
-@endsection
+</x-app-layout>

@@ -1,7 +1,10 @@
-@extends('template')
-
-@section('content')
-<h2>@if($quartier->exists) Modification du quartier @else Création du quartier @endif</h2>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Quartier') }}
+        </h2>
+    </x-slot>
+<h2 class="fs-4" style="text-align: center;">@if($quartier->exists) Modification du quartier @else Création du quartier @endif</h2>
 <div class="container mt-auto w-50 bg-light rounded shadow">
     <form action="{{ isset($quartier) && $quartier->exists ? route('quartier.update', $quartier) : route('quartier.store') }}" method="post">
         @csrf 
@@ -34,4 +37,4 @@
     </form>
 </div>
 
-@endsection
+</x-app-layout>

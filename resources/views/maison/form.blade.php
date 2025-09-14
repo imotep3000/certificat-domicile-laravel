@@ -1,8 +1,11 @@
-@extends('template')
-
-@section('content')
-<h2>@if(isset($maison)) Modification de la maison @else Création de la maison @endif</h2>
-<div class="container mt-auto w-50 bg-light rounded shadow"></div>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Maison') }}
+        </h2>
+    </x-slot>
+<h2 class="fs-4" style="text-align: center;">@if($maison->exists) Modification de la maison @else Création de la maison @endif</h2>
+<div class="container mt-auto w-50 bg-light rounded shadow">
     <form action="{{ isset($maison) && $maison->exists ? route('maisons.update', $maison) : route('maisons.store') }}" method="post">
         @csrf
         @if($maison->exists)
@@ -56,8 +59,8 @@
         </div>
         
         <div class="my-2">
-            <button class="btn btn-primary">@if($maison->exists) Modifier @else Créer @endif</button>
+            <button class="btn btn-primary w-100">@if($maison->exists) Modifier @else Créer @endif</button>
         </div>
     </form>
 
-@endsection
+</x-app-layout>

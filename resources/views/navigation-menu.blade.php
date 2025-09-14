@@ -9,12 +9,34 @@
                         <x-application-mark class="block h-9 w-auto" />
                     </a>
                 </div>
+                @php
+                    use App\Models\Habitant;
+                    $habitantsCount = Habitant::count();
+                @endphp
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('proprietaire.index') }}" :active="request()->routeIs('proprietaire')">
+                        {{ __('Propriétaire') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('quartier.index') }}" :active="request()->routeIs('quartier')">
+                        {{ __('Quartier') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('habitants.index') }}" :active="request()->routeIs('habitants.*')" class="relative">
+                        {{ __('Habitants') }}
+
+                        @if($habitantsCount > 0)
+                            <span class="ml-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-600 rounded-full">
+                                {{ $habitantsCount }}
+                            </span>
+                        @endif
+                </x-nav-link>
+
+                        
+                    
                 </div>
             </div>
 

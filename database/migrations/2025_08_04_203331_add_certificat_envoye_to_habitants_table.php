@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('habitants', function (Blueprint $table) {
-            $table->string('email')->after('numero_maison');
+            $table->boolean('certificat_envoye')->default(false);
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('habitants', function (Blueprint $table) {
-            $table->dropColumn('email');
+            $table->dropColumn('certificat_envoye');
         });
     }
 };
